@@ -52,6 +52,7 @@ const socket = io({
   const typingIndicator = document.getElementById('typing-indicator');
   const scrollToBottomBtn = document.getElementById('scroll-to-bottom-btn');
   const themeToggle = document.getElementById('theme-toggle');
+  const landingThemeToggle = document.getElementById('theme-toggle-landing');
   const publicRoomError = document.getElementById('public-room-error');
   const toastContainer = document.getElementById('toast-container');
 
@@ -596,7 +597,7 @@ const socket = io({
   // --- Theme -------------------------------------------------------------------
   
   function initTheme() {
-    const savedTheme = localStorage.getItem('theme') || 'light';
+    const savedTheme = localStorage.getItem('theme') || 'dark';
     document.documentElement.setAttribute('data-theme', savedTheme);
     updateThemeIcon(savedTheme);
   }
@@ -608,17 +609,18 @@ const socket = io({
     updateThemeIcon(newTheme);
   }
   function updateThemeIcon(theme) {
-    if (!themeToggle) return;
-    const icon = themeToggle.querySelector('i');
-    if (theme === 'dark') {
-      icon.classList.remove('fa-moon');
-      icon.classList.add('fa-sun');
-    } else {
-      icon.classList.remove('fa-sun');
-      icon.classList.add('fa-moon');
-    }
+    [themeToggle, landingThemeToggle].forEach((button) => {
+      if (!button) return;
+      const icon = button.querySelector('i');
+      if (!icon) return;
+      icon.classList.toggle('fa-sun', theme === 'dark');
+      icon.classList.toggle('fa-moon', theme !== 'dark');
+      button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      button.title = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    });
   }
   if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
+  if (landingThemeToggle) landingThemeToggle.addEventListener('click', toggleTheme);
   initTheme();
   
   // --- Event listeners ---------------------------------------------------------

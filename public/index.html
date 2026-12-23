@@ -16,6 +16,10 @@
     <!-- Greeting Page -->
     <div id="greeting-page" class="page active">
         <div class="container">
+            <div class="brand-pill"><span class="status-dot"></span> Real-time · Ephemeral · No sign-up</div>
+            <button id="theme-toggle-landing" class="theme-toggle-landing" type="button" aria-label="Switch to light theme" title="Switch theme">
+                <i class="fas fa-sun" aria-hidden="true"></i>
+            </button>
             <h1>Anonymous Chat</h1>
             <p class="hero-text">Chat anonymously in real time. Create a public room, a private room, or join one below.</p>
 
@@ -41,17 +45,16 @@
                 <p class="hint-text">Share your 6-digit key so others can join. You start as admin; the room is removed once everyone has left.</p>
                 <div class="button-group create-options">
                     <button id="create-private-btn" class="btn primary">
-                        <i class="fas fa-lock"></i> Create Private Room
+                        <i class="fas fa-lock"></i> Create Room
                     </button>
                     <button id="join-room-btn" class="btn secondary">
-                        <i class="fas fa-door-open"></i> Join Private Room
+                        <i class="fas fa-door-open"></i> Join Key
                     </button>
                 </div>
             </div>
 
             <div class="section-card public-rooms-section">
-                <h2 class="section-title"><i class="fas fa-list"></i> Join a public room</h2>
-                <p class="hint-text">Tap a room to join instantly.</p>
+                <div class="public-rooms-heading"><h2 class="section-title">Public rooms</h2><span>Tap to join</span></div>
                 <div id="public-rooms-list" class="public-rooms-list">
                     <p class="public-rooms-empty">No public rooms yet. Be the first to create one!</p>
                 </div>
@@ -124,8 +127,8 @@
                         </div>
                     </div>
                     <div class="header-actions">
-                        <button id="theme-toggle" class="btn-icon theme-toggle" title="Toggle Dark Mode">
-                            <i class="fas fa-moon"></i>
+                        <button id="theme-toggle" class="btn-icon theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme">
+                            <i class="fas fa-sun"></i>
                         </button>
                         <button id="admin-key-btn" class="btn-icon" title="Unlock admin with delete code">
                             <i class="fas fa-lock"></i>
